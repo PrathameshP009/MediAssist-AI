@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend only: the user's FastAPI backend (Ollama agents, PostgreSQL, auth) is the brain; never add a backend, database, Cloud or AI gateway chat.
+- All backend paths live in src/services/endpoints.ts; `null` means pending and services throw PendingIntegrationError — never fake data or responses.
+- Only POST /agent-chat `{ message, thread_id? }` is a confirmed contract; one client-generated thread_id per conversation.
+- Role layouts (patient/doctor/admin.tsx) are ssr:false because the session lives in sessionStorage.
+- Conversation index is localStorage per user until a history endpoint exists.

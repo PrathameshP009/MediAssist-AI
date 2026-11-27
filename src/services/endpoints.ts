@@ -1,0 +1,55 @@
+/**
+ * Single source of truth for backend endpoints.
+ *
+ * Only POST /agent-chat is a confirmed contract. Every `null` entry is an
+ * integration placeholder: the UI for it exists, and the matching service
+ * throws PendingIntegrationError until you put your real FastAPI path here.
+ * `{id}` placeholders are filled by the services. See docs/BACKEND_INTEGRATION.md.
+ */
+type Ep = string | null;
+const PENDING: Ep = null;
+
+export const ENDPOINTS = {
+  auth: {
+    login: PENDING, // e.g. POST, returns { access_token, user? }
+    register: PENDING,
+    me: PENDING, // GET current user
+    logout: PENDING,
+    forgotPassword: PENDING,
+    updateProfile: PENDING,
+  },
+  chat: {
+    send: "/agent-chat" as Ep, // confirmed: { message, thread_id? }
+    threads: PENDING, // GET list of the user's threads
+    threadMessages: PENDING, // GET /.../{id}
+    deleteThread: PENDING, // DELETE /.../{id}
+    feedback: PENDING,
+  },
+  agents: { list: PENDING },
+  doctors: { list: PENDING, detail: PENDING, slots: PENDING, availability: PENDING },
+  appointments: {
+    mine: PENDING,
+    book: PENDING,
+    cancel: PENDING,
+    respond: PENDING, // doctor accept / reject: {id}
+  },
+  patients: {
+    profile: PENDING,
+    history: PENDING,
+    stats: PENDING,
+    doctorPatients: PENDING,
+    consultations: PENDING,
+    doctorStats: PENDING,
+  },
+  reports: { list: PENDING, upload: PENDING, detail: PENDING },
+  admin: {
+    stats: PENDING,
+    users: PENDING,
+    doctors: PENDING,
+    verifyDoctor: PENDING,
+    appointments: PENDING,
+    activity: PENDING,
+  },
+  /** "json" sends { email, password }; "form" sends OAuth2 form fields username/password. */
+  loginFormat: "json" as "json" | "form",
+};

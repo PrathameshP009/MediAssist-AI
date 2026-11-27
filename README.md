@@ -1,29 +1,51 @@
-# Welcome to your Lovable project
+# MediAssist AI — Frontend
 
-This project was built with [Lovable](https://lovable.dev).
+Professional frontend for the MediAssist AI agentic healthcare platform. The **existing FastAPI +
+PostgreSQL + Ollama (Qwen 2.5 3B) backend remains the brain**; this app only renders the UI and
+calls its REST API.
 
-## Build with Lovable
+## Stack
+React 19 · TypeScript · Vite · Tailwind CSS v4 · shadcn/ui · TanStack Router (file-based routing) ·
+TanStack Query · Axios · Lucide icons · react-markdown.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+> Routing uses TanStack Router (the router this template is built on) instead of React Router;
+> the page structure and protected routes are equivalent.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Getting started
+```bash
+bun install            # or npm install
+cp .env.example .env   # set VITE_API_BASE_URL
+bun run dev            # http://localhost:8080
 ```
 
-## Built with
+## Structure
+```
+src/
+  routes/        pages (/, /login, /register, /patient/*, /doctor/*, /admin/*)
+  components/app reusable app components (layout, states, logo, shared pages)
+  components/ui  shadcn/ui primitives
+  services/      api.ts (Axios client), endpoints.ts, *.service.ts per domain
+  contexts/      auth-context.tsx (session + roles)
+  hooks/         use-threads.ts (conversation index)
+  types/         API types
+  utils/         formatting, disclaimer, emergency keyword check
+docs/BACKEND_INTEGRATION.md
+```
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Backend integration
+Only `POST /agent-chat` is wired to a known contract. All other endpoints are declared in
+`src/services/endpoints.ts` as pending and show an "Integration pending" notice until you set their
+paths. See **docs/BACKEND_INTEGRATION.md**.
+
+## Deployment
+```bash
+bun run build
+```
+Deploy the build to any static/edge host (or publish from Lovable). Set `VITE_API_BASE_URL` to your
+publicly reachable FastAPI URL (a deployed site cannot reach `localhost` on your laptop — use a
+tunnel such as ngrok/Cloudflare Tunnel or host the API) and add the site origin to FastAPI CORS.
+
+## Medical safety
+MediAssist AI provides informational assistance and does not replace professional medical diagnosis
+or treatment. The chat shows an emergency warning when a message mentions possible emergency
+symptoms. No regulatory compliance (e.g. HIPAA) is claimed.
