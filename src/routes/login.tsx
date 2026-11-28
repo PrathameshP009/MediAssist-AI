@@ -82,6 +82,7 @@ function Login() {
       <p className="mt-5 text-center text-sm text-muted-foreground">
         New to MediAssist AI? <Link to="/register" className="font-medium text-primary hover:underline">Create an account</Link>
       </p>
+      <p className="mt-3 text-center text-sm"><Link to="/diagnostics" className="text-primary hover:underline">Backend diagnostics</Link></p>
       <div className="mt-8 rounded-lg border bg-muted/40 p-4">
         <p className="text-xs font-medium text-foreground">Explore the interface without signing in</p>
         <p className="mt-0.5 text-xs text-muted-foreground">Shows the screens only — no backend account and no real data.</p>

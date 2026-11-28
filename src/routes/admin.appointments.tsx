@@ -7,7 +7,7 @@ import { AppointmentRows } from "@/components/app/shared-pages";
 import { adminService } from "@/services/admin.service";
 
 export const Route = createFileRoute("/admin/appointments")({
-  head: () => ({ meta: [{ title: "Appointments overview — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Admin \u00b7 Appointments overview \u2014 MediAssist AI"}, {"name": "description", "content": "Appointments overview for the admin workspace in MediAssist AI."}, {"property": "og:title", "content": "Admin \u00b7 Appointments overview \u2014 MediAssist AI"}, {"property": "og:description", "content": "Appointments overview for the admin workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: AdminAppointments,
 });
 

@@ -10,7 +10,7 @@ import { appointmentService } from "@/services/appointment.service";
 import { apiErrorMessage } from "@/services/api";
 
 export const Route = createFileRoute("/patient/appointments")({
-  head: () => ({ meta: [{ title: "Appointments — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Appointments \u2014 MediAssist AI"}, {"name": "description", "content": "Appointments for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Appointments \u2014 MediAssist AI"}, {"property": "og:description", "content": "Appointments for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Appointments,
 });
 

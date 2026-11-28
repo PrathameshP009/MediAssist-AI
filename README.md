@@ -37,6 +37,10 @@ Only `POST /agent-chat` is wired to a known contract. All other endpoints are de
 `src/services/endpoints.ts` as pending and show an "Integration pending" notice until you set their
 paths. See **docs/BACKEND_INTEGRATION.md**.
 
+The default local API is `http://127.0.0.1:8000`; override it with `VITE_API_BASE_URL` for any
+deployment. Backend diagnostics are available at `/diagnostics` from sign-in and Settings.
+The local API specification must be supplied before pending paths can be safely connected.
+
 ## Deployment
 ```bash
 bun run build

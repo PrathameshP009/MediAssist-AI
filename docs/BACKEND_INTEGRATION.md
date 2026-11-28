@@ -7,10 +7,15 @@ no database and no backend of its own.
 
 ```
 cp .env.example .env
-VITE_API_BASE_URL=http://localhost:8000
+VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 Allow the frontend origin in FastAPI CORS (e.g. `http://localhost:8080` and your deployed URL):
+
+The local Swagger documentation is at `http://127.0.0.1:8000/docs` and the OpenAPI specification
+at `http://127.0.0.1:8000/openapi.json`. These document URLs do not confirm any additional
+application contracts. Upload the OpenAPI JSON to map pending endpoints without guessing.
+Change only `VITE_API_BASE_URL` when a public server is available; paths stay deployment-independent.
 
 ```python
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:8080"], allow_credentials=True,
@@ -61,3 +66,17 @@ Types for each shape live in `src/types/index.ts`; adjust them to your Pydantic 
 
 The login page offers "Explore the interface" for each role. It opens the screens without a backend
 session and shows no data — useful for demos while the backend is offline.
+
+## 6. Backend diagnostics
+
+Open `/diagnostics` from sign-in or any role's Settings page. Checks run in the visitor's
+browser against the configured `VITE_API_BASE_URL`: HEAD at the base URL and OPTIONS with
+JSON Content-Type at the configured chat path. No POST is sent, no token or cookies are
+attached, and response bodies are never read. Requests time out after 10 seconds.
+
+A readable HTTP error (including 404/405) establishes connectivity, not application health.
+The OPTIONS check tests only that request's browser CORS access; it does not prove that
+POST, bearer Authorization, authentication, or any medical workflow works. Browser network
+failures cannot conclusively separate CORS from DNS, TLS or connection errors; inspect
+browser Network details and FastAPI logs. The pending endpoint list is derived directly
+from the endpoint map, without contacting those endpoints.

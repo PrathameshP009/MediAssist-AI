@@ -9,7 +9,7 @@ import { adminService } from "@/services/admin.service";
 import { apiErrorMessage } from "@/services/api";
 
 export const Route = createFileRoute("/admin/doctors")({
-  head: () => ({ meta: [{ title: "Doctors — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Admin \u00b7 Doctors \u2014 MediAssist AI"}, {"name": "description", "content": "Doctors for the admin workspace in MediAssist AI."}, {"property": "og:title", "content": "Admin \u00b7 Doctors \u2014 MediAssist AI"}, {"property": "og:description", "content": "Doctors for the admin workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: AdminDoctors,
 });
 

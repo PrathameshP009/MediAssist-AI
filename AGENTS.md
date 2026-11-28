@@ -35,3 +35,4 @@ use the editor.
 - Only POST /agent-chat `{ message, thread_id? }` is a confirmed contract; one client-generated thread_id per conversation.
 - Role layouts (patient/doctor/admin.tsx) are ssr:false because the session lives in sessionStorage.
 - Conversation index is localStorage per user until a history endpoint exists.
+- Diagnostics use isolated browser HEAD/OPTIONS probes with credentials omitted and no response-body parsing; this checks connectivity without sending tokens or patient payloads.

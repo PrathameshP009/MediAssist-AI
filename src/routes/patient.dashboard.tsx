@@ -13,7 +13,7 @@ import { fmtDate, DISCLAIMER } from "@/utils/format";
 import type { ChatThread } from "@/types";
 
 export const Route = createFileRoute("/patient/dashboard")({
-  head: () => ({ meta: [{ title: "Overview — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Overview \u2014 MediAssist AI"}, {"name": "description", "content": "Overview for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Overview \u2014 MediAssist AI"}, {"property": "og:description", "content": "Overview for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: PatientDashboard,
 });
 

@@ -14,7 +14,7 @@ import { ENDPOINTS } from "@/services/endpoints";
 import { fmtDate } from "@/utils/format";
 
 export const Route = createFileRoute("/patient/reports")({
-  head: () => ({ meta: [{ title: "Medical Reports — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Medical Reports \u2014 MediAssist AI"}, {"name": "description", "content": "Medical Reports for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Medical Reports \u2014 MediAssist AI"}, {"property": "og:description", "content": "Medical Reports for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Reports,
 });
 

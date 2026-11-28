@@ -7,7 +7,7 @@ import { adminService } from "@/services/admin.service";
 import { isPending } from "@/services/api";
 
 export const Route = createFileRoute("/admin/dashboard")({
-  head: () => ({ meta: [{ title: "Admin Overview — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Admin \u00b7 Admin Overview \u2014 MediAssist AI"}, {"name": "description", "content": "Admin Overview for the admin workspace in MediAssist AI."}, {"property": "og:title", "content": "Admin \u00b7 Admin Overview \u2014 MediAssist AI"}, {"property": "og:description", "content": "Admin Overview for the admin workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: AdminDashboard,
 });
 

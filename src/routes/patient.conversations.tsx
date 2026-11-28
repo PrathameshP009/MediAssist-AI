@@ -10,7 +10,7 @@ import { ENDPOINTS } from "@/services/endpoints";
 import { fmtDateTime } from "@/utils/format";
 
 export const Route = createFileRoute("/patient/conversations")({
-  head: () => ({ meta: [{ title: "Chat History — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Chat History \u2014 MediAssist AI"}, {"name": "description", "content": "Chat History for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Chat History \u2014 MediAssist AI"}, {"property": "og:description", "content": "Chat History for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Conversations,
 });
 

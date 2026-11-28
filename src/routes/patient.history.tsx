@@ -7,7 +7,7 @@ import { patientService } from "@/services/patient.service";
 import { RecordList } from "@/components/app/RecordList";
 
 export const Route = createFileRoute("/patient/history")({
-  head: () => ({ meta: [{ title: "Medical History — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Medical History \u2014 MediAssist AI"}, {"name": "description", "content": "Medical History for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Medical History \u2014 MediAssist AI"}, {"property": "og:description", "content": "Medical History for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: History,
 });
 

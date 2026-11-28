@@ -13,7 +13,7 @@ import { ENDPOINTS } from "@/services/endpoints";
 import type { AppointmentStatus } from "@/types";
 
 export const Route = createFileRoute("/doctor/appointments")({
-  head: () => ({ meta: [{ title: "Appointments — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Doctor \u00b7 Appointments \u2014 MediAssist AI"}, {"name": "description", "content": "Appointments for the doctor workspace in MediAssist AI."}, {"property": "og:title", "content": "Doctor \u00b7 Appointments \u2014 MediAssist AI"}, {"property": "og:description", "content": "Appointments for the doctor workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: DoctorAppointments,
 });
 

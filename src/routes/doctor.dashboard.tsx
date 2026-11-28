@@ -9,7 +9,7 @@ import { appointmentService } from "@/services/appointment.service";
 import { patientService } from "@/services/patient.service";
 
 export const Route = createFileRoute("/doctor/dashboard")({
-  head: () => ({ meta: [{ title: "Doctor Overview — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Doctor \u00b7 Doctor Overview \u2014 MediAssist AI"}, {"name": "description", "content": "Doctor Overview for the doctor workspace in MediAssist AI."}, {"property": "og:title", "content": "Doctor \u00b7 Doctor Overview \u2014 MediAssist AI"}, {"property": "og:description", "content": "Doctor Overview for the doctor workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: DoctorDashboard,
 });
 

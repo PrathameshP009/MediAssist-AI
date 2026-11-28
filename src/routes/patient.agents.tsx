@@ -7,7 +7,7 @@ import { EmptyState, PageHeader, Panel, QueryView, noRetryOnPending } from "@/co
 import { agentService } from "@/services/agent.service";
 
 export const Route = createFileRoute("/patient/agents")({
-  head: () => ({ meta: [{ title: "AI Agent Center — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 AI Agent Center \u2014 MediAssist AI"}, {"name": "description", "content": "AI Agent Center for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 AI Agent Center \u2014 MediAssist AI"}, {"property": "og:description", "content": "AI Agent Center for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Agents,
 });
 

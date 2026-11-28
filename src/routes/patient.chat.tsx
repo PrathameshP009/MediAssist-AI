@@ -24,7 +24,7 @@ export const Route = createFileRoute("/patient/chat")({
     ...(typeof s["prompt"] === "string" ? { prompt: s["prompt"] } : {}),
     ...(typeof s["thread"] === "string" ? { thread: s["thread"] } : {}),
   }),
-  head: () => ({ meta: [{ title: "AI Medical Assistant — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 AI Medical Assistant \u2014 MediAssist AI"}, {"name": "description", "content": "AI Medical Assistant for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 AI Medical Assistant \u2014 MediAssist AI"}, {"property": "og:description", "content": "AI Medical Assistant for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: ChatPage,
 });
 

@@ -19,7 +19,7 @@ import type { Doctor } from "@/types";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/patient/doctors")({
-  head: () => ({ meta: [{ title: "Find Doctors — MediAssist AI" }] }),
+  head: () => ({ meta: [{"title": "Patient \u00b7 Find Doctors \u2014 MediAssist AI"}, {"name": "description", "content": "Find Doctors for the patient workspace in MediAssist AI."}, {"property": "og:title", "content": "Patient \u00b7 Find Doctors \u2014 MediAssist AI"}, {"property": "og:description", "content": "Find Doctors for the patient workspace in MediAssist AI."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Doctors,
 });
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -76,6 +77,7 @@ export function SettingsPage() {
           <div className="flex items-center justify-between"><p className="text-sm text-muted-foreground">Light / dark mode</p><ThemeToggle /></div>
         </Panel>
         <Panel title="Backend connection">
+          <Button asChild variant="outline" size="sm" className="mb-4"><Link to="/diagnostics">Backend diagnostics</Link></Button>
           <p className="text-sm text-muted-foreground">API base URL: <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">{API_BASE_URL}</code></p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {configured.map(([group, eps]) => (
