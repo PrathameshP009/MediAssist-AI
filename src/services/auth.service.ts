@@ -27,10 +27,13 @@ export const authService = {
         : p;
     const { data } = await api.post<Record<string, unknown>>(url, body);
     const token = (data["access_token"] ?? data["token"] ?? null) as string | null;
-    return { token, user: normalizeUser(data["user"] ?? data) };
+    const u = normalizeUser(data["user"] ?? data);
+    // /login returns no id/email; the context then loads the full profile from /me.
+    return { token, user: u && u.email ? u : null };
   },
   async register(p: RegisterPayload) {
-    const { data } = await api.post(endpoint(ENDPOINTS.auth.register, "Registration"), p);
+    const url = endpoint(ENDPOINTS.auth.register, "Registration", { role: p.role.toLowerCase() });
+    const { data } = await api.post(url, { full_name: p.name, email: p.email, password: p.password });
     return data;
   },
   async me(): Promise<User | null> {

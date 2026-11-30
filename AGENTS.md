@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Frontend only: the user's FastAPI backend (Ollama agents, PostgreSQL, auth) is the brain; never add a backend, database, Cloud or AI gateway chat.
 - All backend paths live in src/services/endpoints.ts; `null` means pending and services throw PendingIntegrationError — never fake data or responses.
-- Only POST /agent-chat `{ message, thread_id? }` is a confirmed contract; one client-generated thread_id per conversation.
+- Confirmed contracts (from user OpenAPI): POST /agent-chat, POST /login, GET /me, POST /register/{patient|doctor}; everything else stays pending.
 - Role layouts (patient/doctor/admin.tsx) are ssr:false because the session lives in sessionStorage.
 - Conversation index is localStorage per user until a history endpoint exists.
 - Diagnostics use isolated browser HEAD/OPTIONS probes with credentials omitted and no response-body parsing; this checks connectivity without sending tokens or patient payloads.

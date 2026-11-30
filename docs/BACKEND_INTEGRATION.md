@@ -31,9 +31,11 @@ Every endpoint is declared in one file. `null` = integration pending: the screen
 | Key | Status | Expected method · body → response |
 | --- | --- | --- |
 | `chat.send` | **Confirmed: `/agent-chat`** | POST `{ message, thread_id? }` → reply text in one of `response / reply / answer / message / output / content`, optional `thread_id`, optional `agent` / `agent_type` |
-| `auth.login` | pending | POST `{ email, password }` (or OAuth2 form if `loginFormat: "form"`) → `{ access_token, user? }` |
-| `auth.me` | pending | GET → `{ id, email, full_name \| name, role: "PATIENT" \| "DOCTOR" \| "ADMIN" }` (used when login doesn't return the user) |
-| `auth.register` | pending | POST `{ name, email, password, role }` |
+| `auth.login` | **Confirmed: `/login`** | POST `{ email, password }` → `{ access_token, token_type, role, full_name }` |
+| `auth.me` | **Confirmed: `/me`** | GET → `{ id, full_name, email, role, is_approved }` |
+| `auth.register` | **Confirmed: `/register/patient`, `/register/doctor`** | POST `{ full_name, email, password }` (password 8–128) |
+
+`/patient/dashboard` and `/doctor/dashboard` exist but their OpenAPI response schema is empty, so they are not wired until the response shape is known.
 | `auth.logout`, `auth.forgotPassword` | pending | POST |
 | `chat.threads`, `chat.threadMessages`, `chat.deleteThread`, `chat.feedback` | pending | history list / messages / DELETE / POST `{ message_id, thread_id, value }` |
 | `agents.list` | pending | GET → `[{ id, name, description, responsibilities[], available? }]` |

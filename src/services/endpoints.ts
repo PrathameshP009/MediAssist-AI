@@ -11,9 +11,9 @@ const PENDING: Ep = null;
 
 export const ENDPOINTS = {
   auth: {
-    login: PENDING, // e.g. POST, returns { access_token, user? }
-    register: PENDING,
-    me: PENDING, // GET current user
+    login: "/login" as Ep, // confirmed (OpenAPI): { email, password } -> { access_token, token_type, role, full_name }
+    register: "/register/{role}" as Ep, // confirmed: /register/patient | /register/doctor, { full_name, email, password }
+    me: "/me" as Ep, // confirmed: { id, full_name, email, role, is_approved }
     logout: PENDING,
     forgotPassword: PENDING,
     updateProfile: PENDING,

@@ -8,7 +8,7 @@ describe("Privacy-safe backend diagnostics", () => {
   });
   it("lists null endpoints as pending and preserves the confirmed chat path", () => {
     const inventory = endpointInventory();
-    expect(inventory.find((entry) => entry.key === "auth.login")?.path).toBeNull();
+    expect(inventory.find((entry) => entry.key === "auth.logout")?.path).toBeNull();
     expect(inventory.find((entry) => entry.key === "chat.send")?.path).toBe("/agent-chat");
     expect(inventory.some((entry) => entry.key === "loginFormat")).toBe(false);
   });
