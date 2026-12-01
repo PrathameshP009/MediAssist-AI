@@ -1,4 +1,5 @@
 import axios, { AxiosError } from "axios";
+import { ENDPOINTS } from "./endpoints";
 
 export const API_BASE_URL =
   (import.meta.env["VITE_API_BASE_URL"] as string | undefined) ?? "http://127.0.0.1:8000";
@@ -19,16 +20,20 @@ export const setUnauthorizedHandler = (fn: (() => void) | null) => {
   unauthorizedHandler = fn;
 };
 
+/** The sign-in request itself: its 401 means rejected credentials, not an expired session. */
+const isLoginRequest = (url: string | undefined) => !!ENDPOINTS.auth.login && url === ENDPOINTS.auth.login;
+
 api.interceptors.request.use((config) => {
   const token = tokenStore.get();
-  if (token) config.headers.set("Authorization", `Bearer ${token}`);
+  // Never attach a leftover token to a fresh sign-in.
+  if (token && !isLoginRequest(config.url)) config.headers.set("Authorization", `Bearer ${token}`);
   return config;
 });
 
 api.interceptors.response.use(
   (r) => r,
   (error: AxiosError) => {
-    if (error.response?.status === 401) unauthorizedHandler?.();
+    if (error.response?.status === 401 && !isLoginRequest(error.config?.url)) unauthorizedHandler?.();
     return Promise.reject(error);
   },
 );
@@ -60,7 +65,9 @@ export function apiErrorMessage(e: unknown): string {
     const data = e.response.data as { detail?: unknown; message?: unknown } | undefined;
     const detail = data?.detail;
     switch (e.response.status) {
-      case 401: return "Your session has expired. Please sign in again.";
+      case 401:
+        if (isLoginRequest(e.config?.url)) return typeof detail === "string" ? detail : "Incorrect email or password.";
+        return "Your session has expired. Please sign in again.";
       case 403: return "You don't have permission to do that.";
       case 404: return "The requested resource was not found.";
       case 422:
