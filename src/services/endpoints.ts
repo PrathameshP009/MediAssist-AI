@@ -1,7 +1,7 @@
 /**
  * Single source of truth for backend endpoints.
  *
- * Only POST /agent-chat is a confirmed contract. Every `null` entry is an
+ * Paths marked "confirmed" come from the backend's OpenAPI file. Every `null` entry is an
  * integration placeholder: the UI for it exists, and the matching service
  * throws PendingIntegrationError until you put your real FastAPI path here.
  * `{id}` placeholders are filled by the services. See docs/BACKEND_INTEGRATION.md.
@@ -46,7 +46,9 @@ export const ENDPOINTS = {
     stats: PENDING,
     users: PENDING,
     doctors: PENDING,
-    verifyDoctor: PENDING,
+    pendingDoctors: "/admin/doctors/pending" as Ep, // confirmed path; response schema is empty in OpenAPI, rows read as { id, full_name, email }
+    approveDoctor: "/admin/doctors/{id}/approve" as Ep, // confirmed: PATCH
+    rejectDoctor: "/admin/doctors/{id}/reject" as Ep, // confirmed: PATCH
     appointments: PENDING,
     activity: PENDING,
   },

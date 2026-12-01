@@ -50,11 +50,19 @@ export function endpoint(path: string | null, feature: string, params: Record<st
   return Object.entries(params).reduce((p, [k, v]) => p.replace(`{${k}}`, encodeURIComponent(v)), path);
 }
 
+/** The backend answered 2xx, but not in a shape this screen can read. Never shown as "empty". */
+export class UnexpectedResponseError extends Error {
+  constructor(feature: string) {
+    super(`${feature}: the server answered, but not in the expected format, so nothing is shown.`);
+    this.name = "UnexpectedResponseError";
+  }
+}
+
 export const isPending = (e: unknown): e is PendingIntegrationError => e instanceof PendingIntegrationError;
 
 /** Safe, user-facing message for any API failure (no stack traces or raw payloads). */
 export function apiErrorMessage(e: unknown): string {
-  if (isPending(e)) return e.message;
+  if (isPending(e) || e instanceof UnexpectedResponseError) return e.message;
   if (axios.isCancel(e)) return "Request cancelled.";
   if (axios.isAxiosError(e)) {
     if (!e.response) {

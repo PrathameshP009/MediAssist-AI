@@ -85,3 +85,6 @@ export interface MedicalReport {
 export interface DashboardStats { [key: string]: number }
 
 export interface AdminUser { id: string; name: string; email: string; role: Role; active?: boolean }
+
+/** A doctor awaiting admin approval (GET /admin/doctors/pending). */
+export interface PendingDoctor { id: string; name: string; email: string }

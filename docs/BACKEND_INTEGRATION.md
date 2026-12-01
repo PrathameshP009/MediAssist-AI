@@ -43,7 +43,9 @@ Every endpoint is declared in one file. `null` = integration pending: the screen
 | `appointments.mine`, `.book`, `.cancel` (`{id}`), `.respond` (`{id}`, `{ action }`) | pending | Appointment[] / POST `{ doctor_id, scheduled_at, reason }` |
 | `patients.profile` (GET/PUT), `.history`, `.stats`, `.doctorPatients`, `.consultations`, `.doctorStats` | pending | see `src/types/index.ts` |
 | `reports.list`, `reports.upload` (multipart `file`, `category`) | pending | MedicalReport[] |
-| `admin.stats`, `.users`, `.doctors`, `.verifyDoctor` (`{id}`), `.appointments`, `.activity` | pending | — |
+| `admin.pendingDoctors` | **Confirmed: `/admin/doctors/pending`** | GET → list of doctors read as `{ id, full_name, email }` (a bare array, or one array inside an object) |
+| `admin.approveDoctor`, `admin.rejectDoctor` | **Confirmed: `/admin/doctors/{id}/approve`, `/reject`** | PATCH, no body |
+| `admin.stats`, `.users`, `.doctors`, `.appointments`, `.activity` | pending | `/admin/dashboard` and `/admin/users` exist but their response schema is empty |
 
 Types for each shape live in `src/types/index.ts`; adjust them to your Pydantic models.
 

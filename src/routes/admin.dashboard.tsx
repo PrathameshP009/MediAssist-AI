@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, ShieldAlert, Stethoscope, UserRound, Users } from "lucide-react";
 import { PageBody } from "@/components/app/AppLayout";
 import { PageHeader, Panel, PendingNotice, StatCard, noRetryOnPending } from "@/components/app/states";
+import { PendingDoctors, usePendingDoctors } from "@/components/app/PendingDoctors";
 import { adminService } from "@/services/admin.service";
 import { isPending } from "@/services/api";
 
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/admin/dashboard")({
 
 function AdminDashboard() {
   const q = useQuery({ queryKey: ["admin-stats"], queryFn: adminService.stats, retry: noRetryOnPending });
+  const pending = usePendingDoctors();
   const v = (k: string) => (q.data ? String(q.data[k] ?? "—") : "—");
   return (
     <PageBody>
@@ -23,8 +25,9 @@ function AdminDashboard() {
         <StatCard label="Patients" value={v("patients")} icon={<UserRound className="h-4 w-4" />} />
         <StatCard label="Doctors" value={v("doctors")} icon={<Stethoscope className="h-4 w-4" />} />
         <StatCard label="Appointments" value={v("appointments")} icon={<CalendarClock className="h-4 w-4" />} />
-        <StatCard label="Pending verification" value={v("pending_verification")} icon={<ShieldAlert className="h-4 w-4" />} />
+        <StatCard label="Pending verification" value={pending.data ? String(pending.data.length) : v("pending_verification")} icon={<ShieldAlert className="h-4 w-4" />} />
       </div>
+      <Panel title="Pending doctor approvals" className="mt-6"><PendingDoctors /></Panel>
       <Panel title="Platform activity" className="mt-6"><PendingNotice feature="Platform activity feed" compact /></Panel>
     </PageBody>
   );
