@@ -28,10 +28,39 @@ export function normalizePendingDoctors(raw: unknown): PendingDoctor[] {
   });
 }
 
+/**
+ * GET /admin/dashboard has no response schema in OpenAPI. Every numeric field the backend sends is
+ * kept under its own name (nested objects are walked); nothing is renamed or invented here.
+ */
+export function readAdminStats(raw: unknown): DashboardStats {
+  const out: DashboardStats = {};
+  const walk = (value: unknown, path: string[]) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return;
+    for (const [k, v] of Object.entries(value)) {
+      if (typeof v === "number" && Number.isFinite(v)) out[k in out ? [...path, k].join("_") : k] = v;
+      else walk(v, [...path, k]);
+    }
+  };
+  walk(raw, []);
+  if (Object.keys(out).length === 0) throw new UnexpectedResponseError("Platform statistics");
+  return out;
+}
+
+const FILLER = new Set(["total", "registered", "count", "number", "num", "of", "all"]);
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).join(" ");
+
+/**
+ * The field for a dashboard card: one whose name is the card's label, ignoring case, separators and
+ * counting words ("total_users", "patients_count"). No match means the card stays blank.
+ */
+export function statFor(stats: DashboardStats, label: string): string | undefined {
+  return Object.keys(stats).find((k) => words(k) === words(label));
+}
+
 export const adminService = {
   async stats(): Promise<DashboardStats> {
-    const { data } = await api.get(endpoint(ENDPOINTS.admin.stats, "Platform statistics"));
-    return data;
+    const { data } = await api.get<unknown>(endpoint(ENDPOINTS.admin.stats, "Platform statistics"));
+    return readAdminStats(data);
   },
   async users(): Promise<AdminUser[]> {
     const { data } = await api.get(endpoint(ENDPOINTS.admin.users, "User management"));

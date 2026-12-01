@@ -43,7 +43,7 @@ export const ENDPOINTS = {
   },
   reports: { list: PENDING, upload: PENDING, detail: PENDING },
   admin: {
-    stats: PENDING,
+    stats: "/admin/dashboard" as Ep, // confirmed path; response schema is empty in OpenAPI, so numeric fields are read by their own names
     users: PENDING,
     doctors: PENDING,
     pendingDoctors: "/admin/doctors/pending" as Ep, // confirmed path; response schema is empty in OpenAPI, rows read as { id, full_name, email }
