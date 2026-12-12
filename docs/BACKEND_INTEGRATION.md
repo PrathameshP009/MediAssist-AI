@@ -45,7 +45,7 @@ Every endpoint is declared in one file. `null` = integration pending: the screen
 | `reports.list`, `reports.upload` (multipart `file`, `category`) | pending | MedicalReport[] |
 | `admin.pendingDoctors` | **Confirmed: `/admin/doctors/pending`** | GET → list of doctors read as `{ id, full_name, email }` (a bare array, or one array inside an object) |
 | `admin.approveDoctor`, `admin.rejectDoctor` | **Confirmed: `/admin/doctors/{id}/approve`, `/reject`** | PATCH, no body |
-| `admin.stats` | **Confirmed path: `/admin/dashboard`** | GET → every numeric field is read under its own name; a card fills when a field is named after it (e.g. `total_users`, `patients`), other fields are listed as sent |
+| `admin.stats` | **Confirmed: `/admin/dashboard`** | GET → `{ message, admin, total_patients, total_doctors, pending_doctors, approved_doctors, rejected_doctors }`. Cards use `total_patients`, `total_doctors`, `pending_doctors`; no total-users or appointments figure is sent, so those cards stay blank |
 | `admin.users`, `.doctors`, `.appointments`, `.activity` | pending | `/admin/users` exists but its response schema is empty; no activity route exists |
 
 Types for each shape live in `src/types/index.ts`; adjust them to your Pydantic models.

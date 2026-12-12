@@ -46,16 +46,17 @@ export function readAdminStats(raw: unknown): DashboardStats {
   return out;
 }
 
-const FILLER = new Set(["total", "registered", "count", "number", "num", "of", "all"]);
-const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).join(" ");
-
 /**
- * The field for a dashboard card: one whose name is the card's label, ignoring case, separators and
- * counting words ("total_users", "patients_count"). No match means the card stays blank.
+ * Field of GET /admin/dashboard behind each overview card (names from the backend's real response).
+ * `null`: the backend sends no such figure, so the card stays blank instead of being derived.
  */
-export function statFor(stats: DashboardStats, label: string): string | undefined {
-  return Object.keys(stats).find((k) => words(k) === words(label));
-}
+export const STAT_FIELDS = {
+  "Total users": null,
+  Patients: "total_patients",
+  Doctors: "total_doctors",
+  Appointments: null,
+  "Pending verification": "pending_doctors",
+} as const satisfies Record<string, string | null>;
 
 export const adminService = {
   async stats(): Promise<DashboardStats> {

@@ -6,7 +6,7 @@ import { EmptyState, ErrorState, PageHeader, Panel, PendingNotice, StatCard, noR
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth-context";
 import { PendingDoctors, usePendingDoctors } from "@/components/app/PendingDoctors";
-import { adminService, statFor } from "@/services/admin.service";
+import { adminService, STAT_FIELDS } from "@/services/admin.service";
 import { isPending } from "@/services/api";
 
 export const Route = createFileRoute("/admin/dashboard")({
@@ -20,23 +20,20 @@ const CARDS = [
   { label: "Doctors", icon: <Stethoscope className="h-4 w-4" /> },
   { label: "Appointments", icon: <CalendarClock className="h-4 w-4" /> },
   { label: "Pending verification", icon: <ShieldAlert className="h-4 w-4" /> },
-];
+] as const;
 
 function AdminDashboard() {
   const { preview } = useAuth();
   // Loaded fresh every time the dashboard opens; not requested in interface preview (no token).
   const q = useQuery({ queryKey: ["admin-stats"], queryFn: adminService.stats, retry: noRetryOnPending, enabled: !preview, refetchOnMount: "always" });
   const pending = usePendingDoctors();
-  const stats = q.data ?? {};
-  const used = new Set<string>();
   const cards = CARDS.map((c) => {
-    const field = statFor(stats, c.label);
-    if (field) used.add(field);
-    // The pending list itself is the live source for its own count.
-    const value = c.label === "Pending verification" && pending.data ? pending.data.length : field ? stats[field] : undefined;
-    return { ...c, value };
+    const field = STAT_FIELDS[c.label];
+    let value = field ? q.data?.[field] : undefined;
+    // If the statistics call fails, the pending list still gives its own count.
+    if (value === undefined && c.label === "Pending verification") value = pending.data?.length;
+    return { ...c, value, hint: field ? undefined : "Not provided by your server yet" };
   });
-  const others = Object.entries(stats).filter(([k]) => !used.has(k));
   return (
     <PageBody>
       <PageHeader title="Platform overview" description="Users, doctors and appointments across MediAssist AI." />
@@ -48,23 +45,11 @@ function AdminDashboard() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" aria-busy={q.isLoading}>
         {cards.map((c) => (
           <StatCard
-            key={c.label} label={c.label} icon={c.icon}
-            value={q.isLoading && c.value === undefined ? <Skeleton className="h-8 w-16" /> : c.value === undefined ? "—" : String(c.value)}
+            key={c.label} label={c.label} icon={c.icon} hint={c.hint}
+            value={q.isLoading && !c.hint && c.value === undefined ? <Skeleton className="h-8 w-16" /> : c.value === undefined ? "—" : String(c.value)}
           />
         ))}
       </div>
-      {others.length > 0 && (
-        <Panel title="Other figures from your server" className="mt-6">
-          <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
-            {others.map(([k, v]) => (
-              <div key={k} className="min-w-0">
-                <dt className="truncate text-xs text-muted-foreground">{k.replace(/_/g, " ")}</dt>
-                <dd className="font-medium text-foreground">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Panel>
-      )}
       <Panel title="Pending doctor approvals" className="mt-6"><PendingDoctors /></Panel>
       <Panel title="Platform activity" className="mt-6">
         <EmptyState icon={<Activity className="h-5 w-5" />} title="Activity feed not available" text="Your backend has no activity feed route yet, so no activity is shown here." />
